@@ -250,5 +250,48 @@ class CatalogueSeeder extends Seeder
                 'is_active' => true,
             ]);
         }
+
+        // Product 5: Men's Polo Cotton T-Shirt
+        $pPolo = Product::firstOrCreate(['article_code' => 'ART-MTS-005'], [
+            'category_id' => $mens->id,
+            'brand_id' => $bAllenSolly->id,
+            'season_id' => $sSummer->id,
+            'name' => 'Allen Solly Classic Polo T-Shirt',
+            'hsn_code' => '6105',
+            'tax_rate' => 5.00,
+            'is_tax_inclusive' => true,
+            'description' => 'Breathable 100% combed pique cotton polo t-shirt for everyday casual wear.',
+            'gender' => 'Men',
+            'fit' => 'Regular Fit',
+            'fabric' => '100% Pique Cotton',
+            'pattern' => 'Solid',
+            'min_selling_price' => 649.00,
+            'is_bundle' => false,
+            'is_active' => true,
+        ]);
+
+        $poloVariants = [
+            ['size' => 'M', 'color' => 'Classic Black', 'sku' => 'ASOL-PLO-BK-M', 'barcode' => '890123400501', 'cost' => 380, 'sp' => 799, 'mrp' => 1099],
+            ['size' => 'L', 'color' => 'Classic Black', 'sku' => 'ASOL-PLO-BK-L', 'barcode' => '890123400502', 'cost' => 380, 'sp' => 799, 'mrp' => 1099],
+            ['size' => 'XL', 'color' => 'Classic Black', 'sku' => 'ASOL-PLO-BK-XL', 'barcode' => '890123400503', 'cost' => 380, 'sp' => 799, 'mrp' => 1099],
+            ['size' => 'M', 'color' => 'Olive Green', 'sku' => 'ASOL-PLO-OG-M', 'barcode' => '890123400504', 'cost' => 380, 'sp' => 799, 'mrp' => 1099],
+            ['size' => 'L', 'color' => 'Olive Green', 'sku' => 'ASOL-PLO-OG-L', 'barcode' => '890123400505', 'cost' => 380, 'sp' => 799, 'mrp' => 1099],
+        ];
+
+        foreach ($poloVariants as $v) {
+            ProductVariant::firstOrCreate(['barcode' => $v['barcode']], [
+                'product_id' => $pPolo->id,
+                'size' => $v['size'],
+                'color' => $v['color'],
+                'sku' => $v['sku'],
+                'purchase_cost' => $v['cost'],
+                'selling_price' => $v['sp'],
+                'mrp' => $v['mrp'],
+                'wholesale_price' => $v['sp'] * 0.85,
+                'low_stock_threshold' => 5,
+                'reorder_quantity' => 15,
+                'is_active' => true,
+            ]);
+        }
     }
 }

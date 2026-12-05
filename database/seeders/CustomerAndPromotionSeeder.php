@@ -67,6 +67,42 @@ class CustomerAndPromotionSeeder extends Seeder
             ]
         );
 
+        $c4 = Customer::firstOrCreate(
+            ['phone' => '9876543213'],
+            [
+                'name' => 'Meenakshi Devi',
+                'email' => 'meenakshi.devi@gmail.com',
+                'address' => '12 Nehru Bazaar',
+                'city' => 'Sivagangai',
+                'state' => 'Tamil Nadu',
+                'state_code' => '33',
+                'customer_group' => 'retail',
+                'loyalty_points' => 220,
+                'store_credit_balance' => 0.00,
+                'total_purchases_count' => 5,
+                'total_spent' => 6800.00,
+                'is_active' => true,
+            ]
+        );
+
+        $c5 = Customer::firstOrCreate(
+            ['phone' => '9876543214'],
+            [
+                'name' => 'Aravindh Krishnan',
+                'email' => 'aravindh.k@gmail.com',
+                'address' => '48 College Road',
+                'city' => 'Karaikudi',
+                'state' => 'Tamil Nadu',
+                'state_code' => '33',
+                'customer_group' => 'retail',
+                'loyalty_points' => 95,
+                'store_credit_balance' => 0.00,
+                'total_purchases_count' => 2,
+                'total_spent' => 2400.00,
+                'is_active' => true,
+            ]
+        );
+
         // Promotions
         Promotion::firstOrCreate(
             ['code' => 'DIWALI10'],

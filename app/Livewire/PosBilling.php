@@ -417,7 +417,7 @@ class PosBilling extends Component
             'name' => $this->newCustomerName,
             'phone' => $this->newCustomerPhone,
             'email' => $this->newCustomerEmail ?: null,
-            'city' => $this->branch->city ?? 'Salem',
+            'city' => $this->branch->city ?? 'SIVAGANGAI',
             'state' => 'Tamil Nadu',
             'state_code' => '33',
             'customer_group' => 'retail',

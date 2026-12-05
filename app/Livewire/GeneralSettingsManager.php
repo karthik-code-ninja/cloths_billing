@@ -118,14 +118,14 @@ class GeneralSettingsManager extends Component
         $branch = Branch::where('is_main', true)->first() ?: Branch::first();
 
         // Store Profile
-        $this->store_name = (string) AppSetting::get('store_name', $branch?->name ?: 'NextDNA Retail Megastore');
+        $this->store_name = (string) AppSetting::get('store_name', $branch?->name ?: 'GENZ FASHION');
         $this->store_tagline = (string) AppSetting::get('store_tagline', 'Clothing, Apparel & Fashion Store');
-        $this->store_phone = (string) AppSetting::get('store_phone', $branch?->phone ?: '+91 98430 12345');
-        $this->store_email = (string) AppSetting::get('store_email', 'contact@nextdna.com');
-        $this->store_address = (string) AppSetting::get('store_address', $branch?->address ?: '45 Car Street, Near New Bus Stand');
-        $this->store_city = (string) AppSetting::get('store_city', $branch?->city ?: 'Salem');
+        $this->store_phone = (string) AppSetting::get('store_phone', $branch?->phone ?: '6382769428');
+        $this->store_email = (string) AppSetting::get('store_email', 'genzfashion@gmail.com');
+        $this->store_address = (string) AppSetting::get('store_address', $branch?->address ?: '23/1, RADHAKRISHNAN STREET, SIVAGANGAI-630561');
+        $this->store_city = (string) AppSetting::get('store_city', $branch?->city ?: 'SIVAGANGAI');
         $this->store_state = (string) AppSetting::get('store_state', 'Tamil Nadu');
-        $this->store_pincode = (string) AppSetting::get('store_pincode', '636001');
+        $this->store_pincode = (string) AppSetting::get('store_pincode', '630561');
         $this->store_state_code = (string) AppSetting::get('store_state_code', $branch?->state_code ?: '33');
 
         // Tax & GST
@@ -159,7 +159,7 @@ class GeneralSettingsManager extends Component
         $this->barcode_default_type = (string) AppSetting::get('barcode_default_type', 'EAN13');
         $this->barcode_country_prefix = (string) AppSetting::get('barcode_country_prefix', '890');
         $this->barcode_mfg_code = (string) AppSetting::get('barcode_mfg_code', '2026');
-        $this->barcode_label_store_name = (string) AppSetting::get('barcode_label_store_name', 'NextDNA Retail');
+        $this->barcode_label_store_name = (string) AppSetting::get('barcode_label_store_name', 'GENZ FASHION');
         $this->barcode_label_default_preset = (string) AppSetting::get('barcode_label_default_preset', '50x38');
 
         // Localization

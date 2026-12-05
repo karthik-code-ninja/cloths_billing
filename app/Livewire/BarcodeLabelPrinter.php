@@ -59,7 +59,7 @@ class BarcodeLabelPrinter extends Component
 
     public bool $showDateHsn = true;
 
-    public string $customStoreName = 'NextDNA Retail';
+    public string $customStoreName = 'GENZ FASHION';
 
     // Target Printer
     public ?int $selectedPrinterId = null;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ \App\Models\AppSetting::get('store_name', config('app.name', 'NextDNA POS')) }} - Clothing Retail Management</title>
+    <title>{{ \App\Models\AppSetting::get('store_name', config('app.name', 'GENZ FASHION')) }} - Clothing Retail Management</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -290,7 +290,7 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
-                    <span class="group-hover:text-indigo-200 transition font-medium">{{ auth()->user()->branch->name ?? \App\Models\AppSetting::get('store_name', 'Salem Megastore') }}</span>
+                    <span class="group-hover:text-indigo-200 transition font-medium">{{ auth()->user()->branch->name ?? \App\Models\AppSetting::get('store_name', 'GENZ FASHION') }}</span>
                 </a>
 
                 <!-- Shortcuts button -->
@@ -317,7 +317,7 @@
                         <div class="px-4 py-3 bg-white/5">
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Signed in as</p>
                             <p class="text-sm font-bold text-white truncate">{{ auth()->user()->name ?? 'Administrator' }}</p>
-                            <p class="text-xs text-slate-400 truncate">{{ auth()->user()->email ?? 'admin@nextdna.com' }}</p>
+                            <p class="text-xs text-slate-400 truncate">{{ auth()->user()->email ?? '' }}</p>
                             <span class="inline-block mt-2 px-2 py-0.5 text-[10px] font-black uppercase rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">{{ auth()->user()->role ?? 'admin' }}</span>
                         </div>
                         <div class="p-1">

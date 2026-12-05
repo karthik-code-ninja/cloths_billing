@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign In - {{ \App\Models\AppSetting::get('store_name', 'NextDNA Retail POS') }}</title>
+    <title>Sign In - {{ \App\Models\AppSetting::get('store_name', 'GENZ FASHION') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
