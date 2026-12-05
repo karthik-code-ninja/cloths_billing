@@ -70,12 +70,6 @@ class BarcodeLabelPrinter extends Component
             $this->addToQueue($variant_id);
         } elseif ($product_id) {
             $this->addProductVariantsToQueue($product_id);
-        } else {
-            // Default load first 3 active variants so the user immediately sees a live preview
-            $initialVariants = ProductVariant::where('is_active', true)->take(3)->pluck('id');
-            foreach ($initialVariants as $id) {
-                $this->addToQueue($id, 2);
-            }
         }
 
         $defaultPrinter = Printer::where('branch_id', Auth::user()->branch_id ?: 1)

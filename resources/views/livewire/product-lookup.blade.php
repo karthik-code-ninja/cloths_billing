@@ -1,7 +1,7 @@
 <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
     <!-- Top Banner: Barcode Scan & Quick Fetch Header -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-slate-800">
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative z-20 border border-slate-800">
         <div class="relative z-10 max-w-3xl">
             <div class="flex items-center space-x-2 text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider mb-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
@@ -29,31 +29,35 @@
                 </div>
 
                 <!-- Text Search Fallback -->
-                <div class="relative w-full sm:w-72">
+                <div class="relative w-full sm:w-80">
                     <input type="text"
                            wire:model.live.debounce.300ms="searchQuery"
                            placeholder="Or search by name..."
                            class="w-full px-4 py-3.5 bg-slate-800/90 text-white rounded-2xl border border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none placeholder-slate-400">
-                    
+
                     @if (!empty($searchResults))
-                        <div class="absolute left-0 right-0 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 max-h-72 overflow-y-auto">
+                        <div class="absolute left-0 right-0 sm:left-auto sm:w-96 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 z-50 max-h-72 overflow-y-auto">
                             @foreach ($searchResults as $res)
                                 <button type="button"
                                         wire:click="selectVariant({{ $res['id'] }})"
-                                        class="w-full text-left px-4 py-3 hover:bg-indigo-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between transition">
-                                    <div>
-                                        <div class="font-bold text-sm text-slate-900">{{ $res['name'] }}</div>
+                                        class="w-full text-left px-4 py-3 hover:bg-indigo-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-3 transition">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-sm text-slate-900 truncate">{{ $res['name'] }}</div>
                                         <div class="text-xs text-slate-500 flex items-center space-x-2 mt-0.5">
                                             <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">{{ $res['size'] }} / {{ $res['color'] }}</span>
-                                            <span>SKU: {{ $res['sku'] }}</span>
+                                            <span class="truncate">SKU: {{ $res['sku'] }}</span>
                                         </div>
                                     </div>
-                                    <div class="text-right">
+                                    <div class="text-right shrink-0">
                                         <div class="font-bold text-sm text-indigo-600">₹{{ number_format($res['selling_price'], 2) }}</div>
                                         <div class="text-[11px] text-slate-400">Stock: {{ $res['stock'] }}</div>
                                     </div>
                                 </button>
                             @endforeach
+                        </div>
+                    @elseif (strlen(trim($searchQuery)) >= 2)
+                        <div class="absolute left-0 right-0 mt-2 bg-white text-slate-500 rounded-2xl shadow-2xl border border-slate-200 z-50 px-4 py-3 text-xs font-medium">
+                            No garments found matching "{{ $searchQuery }}".
                         </div>
                     @endif
                 </div>
@@ -67,11 +71,27 @@
             <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
             <span>{{ session('success') }}</span>
         </div>
+    @else
+        <div class="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-slate-200 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">No Garment Selected</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Scan a hangtag barcode, enter an SKU, or search by garment name above to view pricing, sizes, and stock details.</p>
+        </div>
     @endif
     @if (session()->has('error'))
         <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center space-x-2">
             <svg class="w-5 h-5 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
             <span>{{ session('error') }}</span>
+        </div>
+    @else
+        <div class="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-slate-200 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">No Garment Selected</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Scan a hangtag barcode, enter an SKU, or search by garment name above to view pricing, sizes, and stock details.</p>
         </div>
     @endif
 
@@ -90,7 +110,7 @@
                                 {{ $selectedVariant->product->category->name ?? 'Apparel' }}
                             </span>
                             <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg">
-                                Brand: {{ $selectedVariant->product->brand->name ?? 'NextDNA' }}
+                                Brand: {{ $selectedVariant->product->brand->name ?? 'GENZ FASHION' }}
                             </span>
                             <span class="px-3 py-1 bg-amber-50 text-amber-800 text-xs font-mono font-medium rounded-lg border border-amber-200">
                                 Art: {{ $selectedVariant->product->article_code }}
@@ -304,6 +324,14 @@
             </div>
 
         </div>
+    @else
+        <div class="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-slate-200 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">No Garment Selected</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Scan a hangtag barcode, enter an SKU, or search by garment name above to view pricing, sizes, and stock details.</p>
+        </div>
     @endif
 
     <!-- Quick Stock Adjustment Modal -->
@@ -352,6 +380,14 @@
                     <button type="button" wire:click="saveStockAdjustment" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md">Apply Adjustment</button>
                 </div>
             </div>
+        </div>
+    @else
+        <div class="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-slate-200 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">No Garment Selected</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Scan a hangtag barcode, enter an SKU, or search by garment name above to view pricing, sizes, and stock details.</p>
         </div>
     @endif
 

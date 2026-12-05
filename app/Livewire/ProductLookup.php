@@ -43,12 +43,6 @@ class ProductLookup extends Component
     {
         if ($id) {
             $this->selectVariant($id);
-        } else {
-            // Load default first active variant for display
-            $first = ProductVariant::with(['product', 'product.brand', 'stocks'])->where('is_active', true)->first();
-            if ($first) {
-                $this->selectVariant($first->id);
-            }
         }
     }
 

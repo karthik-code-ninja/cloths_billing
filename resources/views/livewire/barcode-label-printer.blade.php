@@ -4,7 +4,7 @@
      :style="{ '--label-left-offset': (Number(alignment.left) || 0) + 'mm', '--label-right-offset': (Number(alignment.right) || 0) + 'mm', '--label-top-offset': (Number(alignment.top) || 0) + 'mm' }">
 
     <!-- Screen Header & Fast Barcode Scan Bar (no-print) -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-slate-800 no-print">
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative z-20 border border-slate-800 no-print">
         <div class="relative z-10 max-w-3xl">
             <div class="flex items-center space-x-2 text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider mb-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
@@ -31,28 +31,32 @@
                 </div>
 
                 <!-- Text Search Input -->
-                <div class="relative w-full sm:w-72">
+                <div class="relative w-full sm:w-80">
                     <input type="text"
                            wire:model.live.debounce.300ms="searchQuery"
                            placeholder="Search garment name/article..."
                            class="w-full px-4 py-3.5 bg-slate-800/90 text-white rounded-2xl border border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none placeholder-slate-400">
 
                     @if (!empty($searchResults))
-                        <div class="absolute left-0 right-0 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 max-h-64 overflow-y-auto">
+                        <div class="absolute left-0 right-0 sm:left-auto sm:w-96 mt-2 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 z-50 max-h-64 overflow-y-auto">
                             @foreach ($searchResults as $res)
                                 <button type="button"
                                         wire:click="addToQueue({{ $res['id'] }}, 1)"
-                                        class="w-full text-left px-4 py-2.5 hover:bg-indigo-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between text-xs transition">
-                                    <div>
-                                        <div class="font-bold text-slate-900">{{ $res['name'] }}</div>
-                                        <div class="text-[11px] text-slate-500">{{ $res['size'] }} / {{ $res['color'] }} • SKU: {{ $res['sku'] }}</div>
+                                        class="w-full text-left px-4 py-2.5 hover:bg-indigo-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-3 text-xs transition">
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-slate-900 truncate">{{ $res['name'] }}</div>
+                                        <div class="text-[11px] text-slate-500 truncate">{{ $res['size'] }} / {{ $res['color'] }} • SKU: {{ $res['sku'] }}</div>
                                     </div>
-                                    <div class="text-right">
+                                    <div class="text-right shrink-0">
                                         <span class="font-bold text-indigo-600">₹{{ number_format($res['selling_price'], 2) }}</span>
                                         <span class="block text-[10px] text-slate-400">+ Add</span>
                                     </div>
                                 </button>
                             @endforeach
+                        </div>
+                    @elseif (strlen(trim($searchQuery)) >= 2)
+                        <div class="absolute left-0 right-0 mt-2 bg-white text-slate-500 rounded-2xl shadow-2xl border border-slate-200 z-50 px-4 py-3 text-xs font-medium">
+                            No garments found matching "{{ $searchQuery }}".
                         </div>
                     @endif
                 </div>
